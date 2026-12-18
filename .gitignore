@@ -1,0 +1,16 @@
+# Entorno y herramientas
+.venv/
+.tools/
+.cache/
+
+# Secretos
+.env
+**/.env
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+.pytest_cache/
+
+# Salidas en tiempo de ejecución
+logs/
