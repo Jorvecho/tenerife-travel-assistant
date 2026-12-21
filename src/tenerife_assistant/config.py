@@ -1,11 +1,14 @@
-"""Configuración del asistente: credenciales y parámetros del modelo."""
+"""Configuración del asistente: credenciales, modelo e ingesta."""
 
 from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from dotenv import load_dotenv
+
+_DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
 
 class MissingApiKeyError(RuntimeError):
@@ -20,6 +23,15 @@ class GenerationSettings:
     temperature: float = 0.2
     top_p: float = 1.0
     max_output_tokens: int = 500
+
+
+@dataclass(frozen=True)
+class IngestionSettings:
+    """Rutas y parámetros para convertir la guía en fragmentos."""
+
+    guide_path: Path = _DATA_DIR / "raw" / "TENERIFE.pdf"
+    chunks_path: Path = _DATA_DIR / "processed" / "chunks.jsonl"
+    max_chunk_chars: int = 900
 
 
 @dataclass(frozen=True)
