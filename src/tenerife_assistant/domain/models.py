@@ -1,0 +1,32 @@
+"""Modelos de datos que comparten las capas del asistente."""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+
+@dataclass(frozen=True)
+class Page:
+    """Texto de una página de la guía."""
+
+    number: int
+    text: str
+
+
+@dataclass(frozen=True)
+class Chunk:
+    """Fragmento de la guía con los metadatos necesarios para citarlo.
+
+    Attributes:
+        id: identificador único del fragmento.
+        text: contenido del fragmento.
+        zone: zona de la guía, por ejemplo "ZONA NORTE".
+        place: lugar o apartado dentro de la zona, por ejemplo "La Orotava".
+        pages: páginas del PDF de las que procede el texto.
+    """
+
+    id: str
+    text: str
+    zone: str
+    place: str
+    pages: tuple[int, ...]
