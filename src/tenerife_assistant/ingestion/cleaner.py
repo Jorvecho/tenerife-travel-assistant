@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import re
 
+from tenerife_assistant.ingestion.guide_format import PLACE_BULLET, is_bullet
+
 _LABEL = r"(?:vídeo|ubicación|web|Tripadvisor)"
 
 # Marcas de enlaces que en el PDF no llevan URL: "[vídeo - ubicación]",
@@ -13,11 +15,6 @@ _LINK_MARKS = re.compile(
     r"|\s*\(ubicación\)"
     r"|\s*[–-]\s*ubicación(?:\s*[–-])?"
 )
-
-# La viñeta "o" va seguida de mayúscula; en minúscula es la conjunción.
-_BULLET = re.compile(r"(?:[•▪-]|o(?=\s+[A-ZÁÉÍÓÚÑ]))\s")
-
-_PLACE_BULLET = "•"
 
 # Una línea más corta que esto termina ahí; no la ha partido el margen.
 _MIN_WRAPPED_LENGTH = 55
@@ -48,7 +45,7 @@ class TextCleaner:
     def _is_continuation(previous: str, line: str) -> bool:
         return (
             len(previous) >= _MIN_WRAPPED_LENGTH
-            and not previous.startswith(_PLACE_BULLET)
+            and not previous.startswith(PLACE_BULLET)
             and not previous.endswith((".", ":"))
-            and not _BULLET.match(line)
+            and not is_bullet(line)
         )
