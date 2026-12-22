@@ -1,4 +1,4 @@
-"""Configuración del asistente: credenciales, modelos e ingesta."""
+"""Configuración del asistente: credenciales, modelos, ingesta e índice."""
 
 from __future__ import annotations
 
@@ -42,12 +42,21 @@ class IngestionSettings:
 
 
 @dataclass(frozen=True)
+class IndexSettings:
+    """Carpeta en la que se guarda el índice vectorial."""
+
+    path: Path = _DATA_DIR / "index"
+
+
+@dataclass(frozen=True)
 class Settings:
     """Configuración completa del asistente."""
 
     openai_api_key: str = field(repr=False)
     generation: GenerationSettings = field(default_factory=GenerationSettings)
     embedding: EmbeddingSettings = field(default_factory=EmbeddingSettings)
+    ingestion: IngestionSettings = field(default_factory=IngestionSettings)
+    index: IndexSettings = field(default_factory=IndexSettings)
 
 
 def load_settings() -> Settings:

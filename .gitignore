@@ -12,5 +12,8 @@
 __pycache__/
 .pytest_cache/
 
+# Índice vectorial (se regenera con scripts/build_index.py)
+data/index/
+
 # Salidas en tiempo de ejecución
 logs/
