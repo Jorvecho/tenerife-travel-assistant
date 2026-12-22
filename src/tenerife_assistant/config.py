@@ -1,4 +1,4 @@
-"""Configuración del asistente: credenciales, modelo e ingesta."""
+"""Configuración del asistente: credenciales, modelos e ingesta."""
 
 from __future__ import annotations
 
@@ -26,6 +26,13 @@ class GenerationSettings:
 
 
 @dataclass(frozen=True)
+class EmbeddingSettings:
+    """Modelo que convierte los textos en vectores."""
+
+    model: str = "text-embedding-3-small"
+
+
+@dataclass(frozen=True)
 class IngestionSettings:
     """Rutas y parámetros para convertir la guía en fragmentos."""
 
@@ -40,6 +47,7 @@ class Settings:
 
     openai_api_key: str = field(repr=False)
     generation: GenerationSettings = field(default_factory=GenerationSettings)
+    embedding: EmbeddingSettings = field(default_factory=EmbeddingSettings)
 
 
 def load_settings() -> Settings:
