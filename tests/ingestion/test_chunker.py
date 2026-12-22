@@ -56,9 +56,10 @@ def test_split_keeps_paragraph_longer_than_limit() -> None:
     assert chunk.text == "Texto largo."
 
 
-def test_split_ignores_parenthesis_and_accents_in_id() -> None:
-    pages = [Page(12, "• El Médano (sur)\nPlaya.")]
+def test_split_ignores_parenthesis_in_place_and_accents_in_id() -> None:
+    pages = [Page(12, "• El Médano (sur):\nPlaya.")]
 
     [chunk] = SectionChunker(max_chars=900).split(pages)
 
+    assert chunk.place == "El Médano"
     assert chunk.id == "el-medano-1"

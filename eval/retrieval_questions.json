@@ -1,0 +1,15 @@
+[
+  {"question": "¿Qué me puedes contar de la Isla Baja?", "places": ["Isla Baja"]},
+  {"question": "¿Donde puedo salir de fiesta?", "places": ["Costa Adeje"]},
+  {"question": "¿Donde puedo llevar a los niños?", "places": ["Costa Adeje", "Puerto de La Cruz"]},
+  {"question": "¿Hay algún zoo o sitio para ver animales?", "places": ["Puerto de La Cruz", "Los Gigantes", "Isla Baja"]},
+  {"question": "¿Hay algún sitio qeu recomiendes especialmente para comer?", "places": ["Sitios para comer"]},
+  {"question": "¿Me recomiendas algún sitio con naturaleza donde pueda hacer una ruta?", "places": ["Parque rural de Anaga", "Masca"]},
+  {"question": "Quiero visitar un pueblecito chulo que pueda recorrer, ¿Me recomiendas alguno?", "places": ["La Orotava"]},
+  {"question": "¿Hay algún sitio que no deba perderme de ninguna manera?", "places": ["El Teide", "Costa Adeje", "Parque rural de Anaga", "Puerto de La Cruz"]},
+  {"question": "¿Cuál es la mejor zona para hacer buceo?", "places": []},
+  {"question": "¿Qué tan caliente está el agua en Mykonos?", "places": []},
+  {"question": "¿Donde está el mejor guacamole de México?", "places": []},
+  {"question": "¿Cual es el mejor estadio de basket de EEUU?", "places": []},
+  {"question": "¿Está rica la cerveza checa?", "places": []}
+]

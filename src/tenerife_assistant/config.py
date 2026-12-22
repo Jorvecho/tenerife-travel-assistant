@@ -1,4 +1,4 @@
-"""Configuración del asistente: credenciales, modelos, ingesta e índice."""
+"""Configuración del asistente: credenciales, modelos, ingesta, índice y recuperación."""
 
 from __future__ import annotations
 
@@ -49,6 +49,13 @@ class IndexSettings:
 
 
 @dataclass(frozen=True)
+class RetrievalSettings:
+    """Número de fragmentos que se recuperan para cada pregunta."""
+
+    k: int = 4
+
+
+@dataclass(frozen=True)
 class Settings:
     """Configuración completa del asistente."""
 
@@ -57,6 +64,7 @@ class Settings:
     embedding: EmbeddingSettings = field(default_factory=EmbeddingSettings)
     ingestion: IngestionSettings = field(default_factory=IngestionSettings)
     index: IndexSettings = field(default_factory=IndexSettings)
+    retrieval: RetrievalSettings = field(default_factory=RetrievalSettings)
 
 
 def load_settings() -> Settings:

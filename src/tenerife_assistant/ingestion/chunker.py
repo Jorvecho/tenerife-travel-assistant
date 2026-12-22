@@ -73,11 +73,16 @@ def _parse_sections(pages: list[Page]) -> list[_Section]:
             if line.isupper():
                 zone = line
             elif line.startswith(PLACE_BULLET):
-                place = line.removeprefix(PLACE_BULLET).strip().removesuffix(":")
-                sections.append(_Section(zone=zone, place=place))
+                sections.append(_Section(zone=zone, place=_parse_place(line)))
             elif sections:
                 _add_line(sections[-1].blocks, _Block(line, (page.number,)))
     return sections
+
+
+def _parse_place(title: str) -> str:
+    """Convierte "• Isla Baja (Icod…):" en "Isla Baja"."""
+    name = re.sub(r"\(.*?\)", "", title.removeprefix(PLACE_BULLET))
+    return name.strip().removesuffix(":").rstrip()
 
 
 def _add_line(blocks: list[_Block], line: _Block) -> None:
@@ -112,7 +117,6 @@ def _merge_pages(blocks: list[_Block]) -> tuple[int, ...]:
 
 
 def _slugify(place: str) -> str:
-    """Convierte "Isla Baja (Icod…)" en "isla-baja"."""
-    name = re.sub(r"\(.*?\)", "", place)
-    ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    """Convierte "El Médano" en "el-medano"."""
+    ascii_name = unicodedata.normalize("NFKD", place).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", ascii_name.lower()).strip("-")
