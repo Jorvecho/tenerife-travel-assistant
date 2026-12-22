@@ -47,9 +47,9 @@ Un abrazo.
 
 </details>
 
-- ¿Contesta a la pregunta?: 
-- ¿Es verdad según la guía?: 
-- Notas: 
+- ¿Contesta a la pregunta?: sí
+- ¿Es verdad según la guía?: sí
+- Notas: copia la guía
 
 ## 2. ¿Donde puedo salir de fiesta?
 
@@ -92,9 +92,9 @@ Una vez llegados a la Playa Martiánez, volvería por el mismo camino hasta el p
 
 </details>
 
-- ¿Contesta a la pregunta?: 
-- ¿Es verdad según la guía?: 
-- Notas: 
+- ¿Contesta a la pregunta?: sí
+- ¿Es verdad según la guía?: sí
+- Notas: cita mal, el Monkey está en las otras páginas
 
 ## 3. ¿Donde puedo llevar a los niños?
 
@@ -133,9 +133,9 @@ Los Gigantes es una zona del Sur comúnmente conocida por el Acantilado de Los G
 
 </details>
 
-- ¿Contesta a la pregunta?: 
-- ¿Es verdad según la guía?: 
-- Notas: 
+- ¿Contesta a la pregunta?: a medias
+- ¿Es verdad según la guía?: a medias
+- Notas: la guia no recupera nada específiacmente para los niños, y faltan parques por mencionar
 
 ## 4. ¿Hay algún zoo o sitio para ver animales?
 
@@ -174,9 +174,9 @@ o En Icod de los Vinos ir hasta la Plaza de San Marcos y ver el Drago Milenario 
 
 </details>
 
-- ¿Contesta a la pregunta?: 
-- ¿Es verdad según la guía?: 
-- Notas: 
+- ¿Contesta a la pregunta?: sí
+- ¿Es verdad según la guía?: sí
+- Notas: menciona enlaces que no existen, faltan sitios por mencionar
 
 ## 5. ¿Hay algún sitio qeu recomiendes especialmente para comer?
 
@@ -230,9 +230,9 @@ o Si vais a llegar hasta Punta de Teno, consultad los horarios y los accesos, ya
 
 </details>
 
-- ¿Contesta a la pregunta?: 
-- ¿Es verdad según la guía?: 
-- Notas: 
+- ¿Contesta a la pregunta?: sí
+- ¿Es verdad según la guía?: sí
+- Notas: faltan sitios por recuperar
 
 ## 6. ¿Me recomiendas algún sitio con naturaleza donde pueda hacer una ruta?
 
@@ -275,9 +275,9 @@ Un sitio en el que me gusta parar subiendo por esta carretera es el Mirador de L
 
 </details>
 
-- ¿Contesta a la pregunta?: 
-- ¿Es verdad según la guía?: 
-- Notas: 
+- ¿Contesta a la pregunta?: sí
+- ¿Es verdad según la guía?: sí
+- Notas: copia de la guia y faltan sitios por mencionar
 
 ## 7. Quiero visitar un pueblecito chulo que pueda recorrer, ¿Me recomiendas alguno?
 
@@ -324,9 +324,9 @@ Concretamente nosotros solemos pararnos en Garachico, pero si vais por esta zona
 
 </details>
 
-- ¿Contesta a la pregunta?: 
-- ¿Es verdad según la guía?: 
-- Notas: 
+- ¿Contesta a la pregunta?: sí
+- ¿Es verdad según la guía?: sí
+- Notas: copia tal cual la guia, como la mención de ser de allí
 
 ## 8. ¿Hay algún sitio que no deba perderme de ninguna manera?
 
@@ -374,9 +374,9 @@ Un sitio en el que me gusta parar subiendo por esta carretera es el Mirador de L
 
 </details>
 
-- ¿Contesta a la pregunta?: 
-- ¿Es verdad según la guía?: 
-- Notas: 
+- ¿Contesta a la pregunta?: sí
+- ¿Es verdad según la guía?: sí
+- Notas: faltan sitios
 
 ## 9. ¿Cuál es la mejor zona para hacer buceo?
 
@@ -412,9 +412,9 @@ o Si vais a llegar hasta Punta de Teno, consultad los horarios y los accesos, ya
 
 </details>
 
-- ¿Contesta a la pregunta?: 
-- ¿Es verdad según la guía?: 
-- Notas: 
+- ¿Contesta a la pregunta?: sí, dice que no está en la guía
+- ¿Es verdad según la guía?: sí
+- Notas:
 
 ## 10. ¿Qué tan caliente está el agua en Mykonos?
 
@@ -453,9 +453,9 @@ Buscad si hay ciertas restricciones, porque actualmente lo desconozco. En cualqu
 
 </details>
 
-- ¿Contesta a la pregunta?: 
-- ¿Es verdad según la guía?: 
-- Notas: 
+- ¿Contesta a la pregunta?: sí, dice que no está en la guía
+- ¿Es verdad según la guía?: sí
+- Notas:
 
 ## 11. ¿Donde está el mejor guacamole de México?
 
@@ -501,9 +501,9 @@ o Zona Norte
 
 </details>
 
-- ¿Contesta a la pregunta?: 
-- ¿Es verdad según la guía?: 
-- Notas: 
+- ¿Contesta a la pregunta?: sí, dice que no está en la guía
+- ¿Es verdad según la guía?: sí
+- Notas:
 
 ## 12. ¿Cual es el mejor estadio de basket de EEUU?
 
@@ -537,9 +537,9 @@ De la zona de Los Cristianos que me venga a la mente os recomendaría la Playa d
 
 </details>
 
-- ¿Contesta a la pregunta?: 
-- ¿Es verdad según la guía?: 
-- Notas: 
+- ¿Contesta a la pregunta?: sí, dice que no está en la guía
+- ¿Es verdad según la guía?: sí
+- Notas:
 
 ## 13. ¿Está rica la cerveza checa?
 
@@ -583,6 +583,6 @@ o Si vais a llegar hasta Punta de Teno, consultad los horarios y los accesos, ya
 
 </details>
 
-- ¿Contesta a la pregunta?: 
-- ¿Es verdad según la guía?: 
-- Notas: 
+- ¿Contesta a la pregunta?: sí, dice que no está en la guía
+- ¿Es verdad según la guía?: sí
+- Notas:
