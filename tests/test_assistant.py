@@ -3,7 +3,7 @@
 import pytest
 
 from tenerife_assistant.assistant import TouristAssistant
-from tenerife_assistant.domain.models import Chunk, RetrievedChunk
+from tenerife_assistant.domain.models import Answer, Chunk, Citation, RetrievedChunk
 from tenerife_assistant.rag.prompts import INSTRUCTIONS
 
 MASCA = Chunk("masca-1", "Tiene un barranco.", "ZONA SUR", "Masca", (22,))
@@ -30,7 +30,7 @@ class FakeLLM:
     def generate(self, prompt, instructions=None):
         self.prompt = prompt
         self.instructions = instructions
-        return "Respuesta del modelo"
+        return "[Masca, pág. 22]\nVe al barranco."
 
 
 @pytest.fixture
@@ -48,8 +48,11 @@ def assistant(retriever, llm):
     return TouristAssistant(retriever, llm, k=4)
 
 
-def test_answer_returns_the_model_response(assistant):
-    assert assistant.answer("¿Qué ver?") == "Respuesta del modelo"
+def test_answer_returns_the_model_response_with_its_citations(assistant):
+    assert assistant.answer("¿Qué ver?") == Answer(
+        text="[Masca, pág. 22]\nVe al barranco.",
+        citations=(Citation("Masca", (22,)),),
+    )
 
 
 def test_answer_searches_the_question_with_the_configured_k(assistant, retriever):

@@ -26,7 +26,9 @@ def main() -> None:
         llm=OpenAIClient(settings.openai_api_key, settings.generation),
         k=settings.retrieval.k,
     )
-    print(assistant.answer(sys.argv[1]))
+    answer = assistant.answer(sys.argv[1])
+    print(answer.text)
+    print("\nFuentes:", "; ".join(map(str, answer.citations)) or "ninguna")
 
 
 if __name__ == "__main__":

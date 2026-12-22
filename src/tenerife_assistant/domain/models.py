@@ -43,3 +43,28 @@ class RetrievedChunk:
 
     chunk: Chunk
     score: float
+
+
+@dataclass(frozen=True)
+class Citation:
+    """Parte de la guía de la que sale un dato."""
+
+    place: str
+    pages: tuple[int, ...]
+
+    def __str__(self) -> str:
+        """Devuelve la cita como texto, por ejemplo "La Orotava, pág. 8, 9"."""
+        return f"{self.place}, pág. {', '.join(str(page) for page in self.pages)}"
+
+
+@dataclass(frozen=True)
+class Answer:
+    """Respuesta del asistente.
+
+    Attributes:
+        text: respuesta para el turista.
+        citations: partes de la guía que cita; vacío si no cita ninguna.
+    """
+
+    text: str
+    citations: tuple[Citation, ...]

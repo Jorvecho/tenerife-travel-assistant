@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from tenerife_assistant.domain.models import Chunk, RetrievedChunk
+from tenerife_assistant.domain.models import RetrievedChunk
+from tenerife_assistant.rag.citations import to_citation
 
 INSTRUCTIONS = """
 Eres un asistente turístico experto en la isla de Tenerife.
@@ -24,12 +25,6 @@ Pon cada dato debajo de la cita del fragmento del que sale.
 def build_prompt(question: str, retrieved: Sequence[RetrievedChunk]) -> str:
     """Une los fragmentos recuperados y la pregunta en un único prompt."""
     context = "\n\n".join(
-        f"[{_format_source(item.chunk)}]\n{item.chunk.text}" for item in retrieved
+        f"[{to_citation(item.chunk)}]\n{item.chunk.text}" for item in retrieved
     )
     return f"Fragmentos de la guía:\n\n{context}\n\nPregunta del turista:\n{question}"
-
-
-def _format_source(chunk: Chunk) -> str:
-    """Devuelve la cita del fragmento, por ejemplo "La Orotava, pág. 8, 9"."""
-    pages = ", ".join(str(page) for page in chunk.pages)
-    return f"{chunk.place}, pág. {pages}"
