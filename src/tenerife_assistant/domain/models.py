@@ -30,3 +30,16 @@ class Chunk:
     zone: str
     place: str
     pages: tuple[int, ...]
+
+
+@dataclass(frozen=True)
+class RetrievedChunk:
+    """Fragmento recuperado en una búsqueda, con su parecido a la pregunta.
+
+    Attributes:
+        chunk: fragmento encontrado.
+        score: similitud coseno; cuanto más alta, más se parece.
+    """
+
+    chunk: Chunk
+    score: float
