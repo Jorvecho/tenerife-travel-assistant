@@ -6,10 +6,8 @@ from pathlib import Path
 
 from tenerife_assistant.config import load_settings
 from tenerife_assistant.evaluation.retrieval import evaluate, hit_rate, load_questions
+from tenerife_assistant.factory import create_retriever
 from tenerife_assistant.ingestion.storage import load_chunks
-from tenerife_assistant.rag.embeddings import OpenAIEmbeddings
-from tenerife_assistant.rag.retriever import Retriever
-from tenerife_assistant.rag.vector_store import ChromaVectorStore
 
 _QUESTIONS_PATH = Path(__file__).parent / "retrieval_questions.json"
 _K_VALUES = (1, 2, 3, 4, 5)
@@ -25,11 +23,7 @@ def main() -> None:
     if unknown:
         raise SystemExit(f"Lugares que no existen en la guía: {sorted(unknown)}")
 
-    retriever = Retriever(
-        embeddings=OpenAIEmbeddings(settings.openai_api_key, settings.embedding),
-        store=ChromaVectorStore(settings.index.path),
-    )
-    results = evaluate(retriever, questions, k=max(_K_VALUES))
+    results = evaluate(create_retriever(settings), questions, k=max(_K_VALUES))
 
     for result in results:
         print(f"\n{result.question.question}")
