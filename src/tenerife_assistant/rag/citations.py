@@ -1,4 +1,4 @@
-"""Citas de la guía que aparecen en las respuestas."""
+"""Saca las fuentes que ha citado el modelo en su respuesta."""
 
 from __future__ import annotations
 
@@ -8,16 +8,23 @@ from tenerife_assistant.domain.models import Chunk, Citation, RetrievedChunk
 
 
 def to_citation(chunk: Chunk) -> Citation:
-    """Crea la cita que corresponde a un fragmento."""
+    """Crea la cita de un chunk."""
     return Citation(place=chunk.place, pages=chunk.pages)
 
 
 def find_citations(
     text: str, retrieved: Sequence[RetrievedChunk]
 ) -> tuple[Citation, ...]:
-    """Devuelve, sin repetir, las citas del texto que son de fragmentos recuperados.
+    """Devuelve las citas de los chunks que aparecen en la respuesta.
 
-    Una cita inventada por el modelo no coincide con ningún fragmento y se ignora.
+    Solo miramos las páginas porque a veces el modelo cambia el nombre del lugar.
     """
-    candidates = dict.fromkeys(to_citation(item.chunk) for item in retrieved)
-    return tuple(citation for citation in candidates if f"[{citation}]" in text)
+    citations = []
+    for item in retrieved:
+        citation = to_citation(item.chunk)
+        pages = ", ".join(str(page) for page in citation.pages)
+        # Acaba en ] si va sola, o en ; si el modelo junta varias en un corchete
+        is_cited = f"pág. {pages}]" in text or f"pág. {pages};" in text
+        if is_cited and citation not in citations:
+            citations.append(citation)
+    return tuple(citations)

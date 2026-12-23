@@ -29,3 +29,18 @@ def test_find_citations_ignores_invented_ones():
 
 def test_find_citations_is_empty_without_citations():
     assert find_citations("La guía no lo dice.", RETRIEVED) == ()
+
+
+def test_find_citations_reads_several_in_the_same_brackets():
+    text = "[Isla Baja, pág. 12; La Orotava, pág. 8, 9]\nDos sitios."
+
+    assert find_citations(text, RETRIEVED) == (
+        Citation("Isla Baja", (12,)),
+        Citation("La Orotava", (8, 9)),
+    )
+
+
+def test_find_citations_works_if_the_model_changes_the_name():
+    text = "[Santa Cruz, pág. 8, 9]\nUn pueblo."
+
+    assert find_citations(text, RETRIEVED) == (Citation("La Orotava", (8, 9)),)

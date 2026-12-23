@@ -1,0 +1,23 @@
+[
+  {
+    "name": "Conversación larga: Santa Cruz y el Teide",
+    "turns": [
+      "¿Me puedes decir algún punto de interés en Santa Cruz de Tenerife?",
+      "¿Y para aparcar dónde?",
+      "¿Y dónde puedo comer por allí?",
+      "¿Y para ir al Teide?",
+      "¿Se puede bucear por allí?",
+      "¿Cómo era lo del Teide?"
+    ],
+    "expected": "Aparcar: en el Parque Marítimo. Comer: Restaurante Fujiyama (sushi). Teide: carretera TF24, cambiando de tema sin quedarse en Santa Cruz. Bucear: la guía no lo dice. Al final, vuelve al Teide."
+  },
+  {
+    "name": "Referencias: playas de La Orotava",
+    "turns": [
+      "¿Qué ver en La Orotava?",
+      "¿Y tiene playas?",
+      "¿Cuál es la más peligrosa?"
+    ],
+    "expected": "Playas: Bollullo, Los Patos y Ancón. La guía no dice cuál es la más peligrosa: avisa de la corriente en las tres y de que a Los Patos es difícil llegar."
+  }
+]

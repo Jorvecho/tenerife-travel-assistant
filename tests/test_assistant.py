@@ -88,6 +88,7 @@ def test_answer_returns_the_model_response_with_its_citations(assistant):
     assert assistant.answer("¿Qué ver?", make_memory()) == Answer(
         text="[Masca, pág. 22]\nVe al barranco.",
         citations=(Citation("Masca", (22,)),),
+        search_query="Qué ver en Masca",
     )
 
 

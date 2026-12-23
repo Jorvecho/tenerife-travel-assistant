@@ -25,6 +25,7 @@ Pon cada dato debajo de la cita del fragmento del que sale.
 REWRITE_INSTRUCTIONS = """
 Convierte la última pregunta del turista en una frase para buscar en la guía de Tenerife.
 Si la pregunta se refiere a un sitio sin decir su nombre, búscalo en la conversación y ponlo en la frase.
+Cuando el turista pregunta por "allí", "cerca" o similar, usa el nombre de la zona o pueblo, no un sitio concreto.
 No respondas a la pregunta, otro asistente lo hará después con la guía.
 Devuelve solo la frase de búsqueda, sin nada delante ni detrás.
 <ejemplo>

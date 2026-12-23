@@ -65,10 +65,12 @@ class Answer:
     Attributes:
         text: respuesta para el turista.
         citations: partes de la guía que cita; vacío si no cita ninguna.
+        search_query: frase con la que se ha buscado en la guía.
     """
 
     text: str
     citations: tuple[Citation, ...]
+    search_query: str
 
 
 @dataclass(frozen=True)

@@ -29,4 +29,8 @@ class TouristAssistant:
         prompt = build_prompt(question, retrieved_chunks)
         text = self._llm.generate(prompt, INSTRUCTIONS, history=memory.messages)
         memory.add_turn(question, text)
-        return Answer(text=text, citations=find_citations(text, retrieved_chunks))
+        return Answer(
+            text=text,
+            citations=find_citations(text, retrieved_chunks),
+            search_query=rewritten_question,
+        )
