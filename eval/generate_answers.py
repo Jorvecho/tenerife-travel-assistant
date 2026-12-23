@@ -22,7 +22,9 @@ def main() -> None:
 
     output = _RESULTS_DIR / f"{sys.argv[1]}.md"
     if output.exists():
-        raise SystemExit(f"{output.name} ya existe: usa otro nombre para no perder tus notas.")
+        raise SystemExit(
+            f"{output.name} ya existe: usa otro nombre para no perder tus notas."
+        )
 
     settings = load_settings()
     assistant = create_assistant(settings)

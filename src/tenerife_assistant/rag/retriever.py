@@ -17,9 +17,9 @@ class Retriever:
     def retrieve(self, query: str, k: int) -> list[RetrievedChunk]:
         """Recupera los fragmentos más similares a una consulta.
 
-            Args:
-                query: pregunta del usuario.
-                k: número de fragmentos que se devuelven.
+        Args:
+            query: pregunta del usuario.
+            k: número de fragmentos que se devuelven.
         """
         vector = self._embeddings.embed([query])[0]
         return self._store.search(vector, k)

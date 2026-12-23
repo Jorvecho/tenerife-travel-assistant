@@ -16,6 +16,17 @@ from tenerife_assistant.rag.prompts import INSTRUCTIONS
 MASCA = Chunk("masca-1", "Tiene un barranco.", "ZONA SUR", "Masca", (22,))
 
 
+class FakeRewriter:
+    """Devuelve una frase de búsqueda fija y guarda lo que recibe."""
+
+    def __init__(self):
+        self.calls = []
+
+    def rewrite(self, question, history=()):
+        self.calls.append((question, history))
+        return "Qué ver en Masca"
+
+
 class FakeRetriever:
     """Devuelve siempre el mismo fragmento y guarda lo que le piden."""
 
@@ -43,6 +54,11 @@ class FakeLLM:
 
 
 @pytest.fixture
+def rewriter():
+    return FakeRewriter()
+
+
+@pytest.fixture
 def retriever():
     return FakeRetriever()
 
@@ -53,8 +69,8 @@ def llm():
 
 
 @pytest.fixture
-def assistant(retriever, llm):
-    return TouristAssistant(retriever, llm, k=4)
+def assistant(rewriter, retriever, llm):
+    return TouristAssistant(rewriter=rewriter, retriever=retriever, llm=llm, k=4)
 
 
 def test_answer_returns_the_model_response_with_its_citations(assistant):
@@ -64,10 +80,15 @@ def test_answer_returns_the_model_response_with_its_citations(assistant):
     )
 
 
-def test_answer_searches_the_question_with_the_configured_k(assistant, retriever):
-    assistant.answer("¿Qué ver?", ConversationMemory())
+def test_answer_searches_the_rewritten_question(assistant, rewriter, retriever):
+    memory = ConversationMemory()
+    memory.add_turn("Háblame de Masca", "Es un pueblo con un barranco.")
+    history = memory.messages
 
-    assert retriever.calls == [("¿Qué ver?", 4)]
+    assistant.answer("¿Qué ver?", memory)
+
+    assert rewriter.calls == [("¿Qué ver?", history)]
+    assert retriever.calls == [("Qué ver en Masca", 4)]
 
 
 def test_answer_sends_chunks_question_and_instructions(assistant, llm):

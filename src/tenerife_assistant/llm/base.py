@@ -15,10 +15,11 @@ class LLMClient(Protocol):
     """Cliente capaz de generar texto a partir de un prompt."""
 
     def generate(
-            self,
-            prompt: str,
-            instructions: str | None = None,
-            history: tuple[ChatMessage, ...] = ()) -> str:
+        self,
+        prompt: str,
+        instructions: str | None = None,
+        history: tuple[ChatMessage, ...] = (),
+    ) -> str:
         """Genera una respuesta de texto.
 
         Args:

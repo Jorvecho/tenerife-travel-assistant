@@ -44,6 +44,8 @@ def test_hit_rate_needs_answerable_questions():
 
 def test_load_questions(tmp_path):
     path = tmp_path / "questions.json"
-    path.write_text('[{"question": "¿Qué ver?", "places": ["Masca"]}]', encoding="utf-8")
+    path.write_text(
+        '[{"question": "¿Qué ver?", "places": ["Masca"]}]', encoding="utf-8"
+    )
 
     assert load_questions(path) == [RetrievalQuestion("¿Qué ver?", ("Masca",))]

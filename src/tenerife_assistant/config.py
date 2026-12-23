@@ -1,4 +1,4 @@
-"""Configuración del asistente: credenciales, modelos, ingesta, índice y recuperación."""
+"""Configuración del asistente: credenciales, modelos, rutas y recuperación."""
 
 from __future__ import annotations
 

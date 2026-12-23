@@ -27,7 +27,9 @@ def main() -> None:
 
     for result in results:
         print(f"\n{result.question.question}")
-        print(f"  Esperado: {', '.join(result.question.places) or '(no está en la guía)'}")
+        print(
+            f"  Esperado: {', '.join(result.question.places) or '(no está en la guía)'}"
+        )
         if result.question.places:
             print(f"  Posición del acierto: {result.rank or 'no aparece'}")
         for item in result.retrieved:

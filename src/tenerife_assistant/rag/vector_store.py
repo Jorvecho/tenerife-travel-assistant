@@ -44,7 +44,9 @@ class ChromaVectorStore:
             ValueError: si no hay fragmentos o no hay un vector por fragmento.
         """
         if not chunks or len(chunks) != len(vectors):
-            raise ValueError("Se necesita al menos un fragmento y un vector por cada uno.")
+            raise ValueError(
+                "Se necesita al menos un fragmento y un vector por cada uno."
+            )
 
         self._delete_collection()
         collection = self._client.create_collection(
@@ -68,21 +70,20 @@ class ChromaVectorStore:
         if k < 1:
             raise ValueError("Se necesita al menos un fragmento a recuperar.")
 
-        collection = self._client.get_collection(_COLLECTION_NAME, embedding_function=None)
-        results = collection.query(
-            query_embeddings=[list(vector)],
-            n_results=k
+        collection = self._client.get_collection(
+            _COLLECTION_NAME, embedding_function=None
         )
+        results = collection.query(query_embeddings=[list(vector)], n_results=k)
         return [
             RetrievedChunk(
-                chunk=self._to_chunk(chunk_id, text, metadata),
-                score= 1 - distance
+                chunk=self._to_chunk(chunk_id, text, metadata), score=1 - distance
             )
             for chunk_id, text, metadata, distance in zip(
                 results["ids"][0],
                 results["documents"][0],
                 results["metadatas"][0],
-                results["distances"][0]
+                results["distances"][0],
+                strict=True,
             )
         ]
 

@@ -22,6 +22,28 @@ Para responder una pregunta dirás el lugar y las páginas correspondientes de l
 Pon cada dato debajo de la cita del fragmento del que sale.
 """
 
+REWRITE_INSTRUCTIONS = """
+Convierte la última pregunta del turista en una frase para buscar en la guía de Tenerife.
+Si la pregunta se refiere a un sitio sin decir su nombre, búscalo en la conversación y ponlo en la frase.
+No respondas a la pregunta, otro asistente lo hará después con la guía.
+Devuelve solo la frase de búsqueda, sin nada delante ni detrás.
+<ejemplo>
+    Conversación: el turista ha preguntado qué ver en La Orotava
+    Pregunta: ¿Y tiene playas?
+    Frase: Playas de La Orotava
+</ejemplo>
+<ejemplo>
+    Conversación: el turista ha preguntado por el Teide
+    Pregunta: ¿Y se puede subir?
+    Frase: Cómo subir al Teide
+</ejemplo>
+<ejemplo>
+    Conversación: ninguna
+    Pregunta: Buscaba un par de sitios que no deba perderme, ¿qué me recomiendas?
+    Frase: Lugares imprescindibles de Tenerife
+</ejemplo>
+"""
+
 
 def build_prompt(question: str, retrieved: Sequence[RetrievedChunk]) -> str:
     """Une los fragmentos recuperados y la pregunta en un único prompt."""

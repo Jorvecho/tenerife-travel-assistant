@@ -41,7 +41,9 @@ class OpenAIEmbeddings:
             EmbeddingError: si la llamada a OpenAI falla.
         """
         if not texts or any(not text.strip() for text in texts):
-            raise ValueError("Se necesita al menos un texto y ninguno puede estar vacío.")
+            raise ValueError(
+                "Se necesita al menos un texto y ninguno puede estar vacío."
+            )
 
         try:
             response = self._client.embeddings.create(
@@ -49,6 +51,8 @@ class OpenAIEmbeddings:
                 input=list(texts),
             )
         except OpenAIError as exc:
-            raise EmbeddingError(f"No se pudieron calcular los embeddings: {exc}") from exc
+            raise EmbeddingError(
+                f"No se pudieron calcular los embeddings: {exc}"
+            ) from exc
 
         return [item.embedding for item in response.data]

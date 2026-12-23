@@ -17,10 +17,11 @@ class OpenAIClient:
         self._settings = settings
 
     def generate(
-            self,
-            prompt: str,
-            instructions: str | None = None,
-            history: tuple[ChatMessage, ...] = ()) -> str:
+        self,
+        prompt: str,
+        instructions: str | None = None,
+        history: tuple[ChatMessage, ...] = (),
+    ) -> str:
         """Genera una respuesta con los parámetros de ``GenerationSettings``.
 
         Raises:
@@ -35,7 +36,7 @@ class OpenAIClient:
                 model=self._settings.model,
                 instructions=instructions,
                 input=[{"role": msg.role, "content": msg.content} for msg in history]
-                    + [{"role": "user", "content": prompt}],
+                + [{"role": "user", "content": prompt}],
                 temperature=self._settings.temperature,
                 top_p=self._settings.top_p,
                 max_output_tokens=self._settings.max_output_tokens,

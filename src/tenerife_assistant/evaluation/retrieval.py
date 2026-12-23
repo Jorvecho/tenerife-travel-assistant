@@ -43,7 +43,9 @@ class RetrievalResult:
 def load_questions(path: Path) -> list[RetrievalQuestion]:
     """Lee las preguntas de un fichero JSON."""
     items = json.loads(path.read_text(encoding="utf-8"))
-    return [RetrievalQuestion(item["question"], tuple(item["places"])) for item in items]
+    return [
+        RetrievalQuestion(item["question"], tuple(item["places"])) for item in items
+    ]
 
 
 def evaluate(

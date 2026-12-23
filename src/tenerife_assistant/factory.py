@@ -6,6 +6,7 @@ from tenerife_assistant.assistant import TouristAssistant
 from tenerife_assistant.config import Settings
 from tenerife_assistant.llm.openai_client import OpenAIClient
 from tenerife_assistant.rag.embeddings import OpenAIEmbeddings
+from tenerife_assistant.rag.query_rewriter import QueryRewriter
 from tenerife_assistant.rag.retriever import Retriever
 from tenerife_assistant.rag.vector_store import ChromaVectorStore
 
@@ -20,8 +21,10 @@ def create_retriever(settings: Settings) -> Retriever:
 
 def create_assistant(settings: Settings) -> TouristAssistant:
     """Crea el asistente listo para responder preguntas."""
+    llm = OpenAIClient(settings.openai_api_key, settings.generation)
     return TouristAssistant(
         retriever=create_retriever(settings),
-        llm=OpenAIClient(settings.openai_api_key, settings.generation),
+        llm=llm,
         k=settings.retrieval.k,
+        rewriter=QueryRewriter(llm),
     )

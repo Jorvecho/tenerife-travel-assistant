@@ -17,7 +17,9 @@ def store(tmp_path) -> ChromaVectorStore:
     return store
 
 
-@pytest.mark.parametrize(("chunks", "vectors"), [([], []), ([BEACH, FOOD], [[1.0, 0.0]])])
+@pytest.mark.parametrize(
+    ("chunks", "vectors"), [([], []), ([BEACH, FOOD], [[1.0, 0.0]])]
+)
 def test_save_rejects_invalid_input(tmp_path, chunks, vectors):
     with pytest.raises(ValueError):
         ChromaVectorStore(tmp_path).save(chunks, vectors)
