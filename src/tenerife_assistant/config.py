@@ -56,6 +56,13 @@ class RetrievalSettings:
 
 
 @dataclass(frozen=True)
+class ConversationSettings:
+    """Número de tokens que se mantienen en la historia de la conversación."""
+
+    max_history_tokens: int = 2000
+
+
+@dataclass(frozen=True)
 class Settings:
     """Configuración completa del asistente."""
 
@@ -65,6 +72,7 @@ class Settings:
     ingestion: IngestionSettings = field(default_factory=IngestionSettings)
     index: IndexSettings = field(default_factory=IndexSettings)
     retrieval: RetrievalSettings = field(default_factory=RetrievalSettings)
+    conversation: ConversationSettings = field(default_factory=ConversationSettings)
 
 
 def load_settings() -> Settings:

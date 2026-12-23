@@ -16,6 +16,17 @@ from tenerife_assistant.rag.prompts import INSTRUCTIONS
 MASCA = Chunk("masca-1", "Tiene un barranco.", "ZONA SUR", "Masca", (22,))
 
 
+class FakeCounter:
+    """Considera que ningún texto ocupa tokens."""
+
+    def count_tokens(self, text):
+        return 0
+
+
+def make_memory() -> ConversationMemory:
+    return ConversationMemory(FakeCounter(), max_tokens=100)
+
+
 class FakeRewriter:
     """Devuelve una frase de búsqueda fija y guarda lo que recibe."""
 
@@ -74,14 +85,14 @@ def assistant(rewriter, retriever, llm):
 
 
 def test_answer_returns_the_model_response_with_its_citations(assistant):
-    assert assistant.answer("¿Qué ver?", ConversationMemory()) == Answer(
+    assert assistant.answer("¿Qué ver?", make_memory()) == Answer(
         text="[Masca, pág. 22]\nVe al barranco.",
         citations=(Citation("Masca", (22,)),),
     )
 
 
 def test_answer_searches_the_rewritten_question(assistant, rewriter, retriever):
-    memory = ConversationMemory()
+    memory = make_memory()
     memory.add_turn("Háblame de Masca", "Es un pueblo con un barranco.")
     history = memory.messages
 
@@ -92,7 +103,7 @@ def test_answer_searches_the_rewritten_question(assistant, rewriter, retriever):
 
 
 def test_answer_sends_chunks_question_and_instructions(assistant, llm):
-    assistant.answer("¿Qué ver?", ConversationMemory())
+    assistant.answer("¿Qué ver?", make_memory())
 
     assert "Tiene un barranco." in llm.prompt
     assert "¿Qué ver?" in llm.prompt
@@ -100,7 +111,7 @@ def test_answer_sends_chunks_question_and_instructions(assistant, llm):
 
 
 def test_answer_sends_the_previous_messages(assistant, llm):
-    memory = ConversationMemory()
+    memory = make_memory()
     memory.add_turn("Hola", "¡Hola! ¿Qué te apetece ver?")
 
     assistant.answer("¿Qué ver?", memory)
@@ -112,7 +123,7 @@ def test_answer_sends_the_previous_messages(assistant, llm):
 
 
 def test_answer_saves_the_question_without_the_chunks(assistant):
-    memory = ConversationMemory()
+    memory = make_memory()
 
     assistant.answer("¿Qué ver?", memory)
 

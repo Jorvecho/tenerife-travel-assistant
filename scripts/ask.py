@@ -5,8 +5,7 @@ from __future__ import annotations
 import sys
 
 from tenerife_assistant.config import load_settings
-from tenerife_assistant.conversation.memory import ConversationMemory
-from tenerife_assistant.factory import create_assistant
+from tenerife_assistant.factory import create_assistant, create_memory
 
 
 def main() -> None:
@@ -14,7 +13,7 @@ def main() -> None:
     if len(sys.argv) != 2:
         raise SystemExit('Uso: uv run python scripts/ask.py "¿Qué ver en Masca?"')
 
-    memory = ConversationMemory()
+    memory = create_memory(load_settings())
 
     answer = create_assistant(load_settings()).answer(sys.argv[1], memory)
     print(answer.text)
