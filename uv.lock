@@ -1281,6 +1281,7 @@ dependencies = [
     { name = "openai" },
     { name = "pypdf" },
     { name = "python-dotenv" },
+    { name = "requests" },
     { name = "tiktoken" },
 ]
 
@@ -1296,6 +1297,7 @@ requires-dist = [
     { name = "openai", specifier = ">=3.73.0" },
     { name = "pypdf", specifier = ">=7.4.2" },
     { name = "python-dotenv", specifier = ">=1.2.4" },
+    { name = "requests", specifier = ">=2.34.2" },
     { name = "tiktoken", specifier = ">=0.14.0" },
 ]
 

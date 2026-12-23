@@ -84,3 +84,26 @@ class ChatMessage:
 
     role: Literal["user", "assistant"]
     content: str
+
+
+@dataclass(frozen=True)
+class WeatherForecast:
+    """Predicción del tiempo de un día en un lugar.
+
+    Attributes:
+        place: lugar de la predicción.
+        date: día en formato AAAA-MM-DD.
+        description: estado del cielo, por ejemplo "nublado".
+        max_temperature: temperatura máxima en grados.
+        min_temperature: temperatura mínima en grados.
+        rain_probability: probabilidad de lluvia, de 0 a 100.
+        max_wind: viento máximo en km/h.
+    """
+
+    place: str
+    date: str
+    description: str
+    max_temperature: float
+    min_temperature: float
+    rain_probability: int
+    max_wind: float
