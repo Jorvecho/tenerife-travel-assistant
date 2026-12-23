@@ -5,6 +5,7 @@ from __future__ import annotations
 from openai import OpenAI, OpenAIError
 
 from tenerife_assistant.config import GenerationSettings
+from tenerife_assistant.domain.models import ChatMessage
 from tenerife_assistant.llm.base import LLMError
 
 
@@ -15,7 +16,11 @@ class OpenAIClient:
         self._client = OpenAI(api_key=api_key)
         self._settings = settings
 
-    def generate(self, prompt: str, instructions: str | None = None) -> str:
+    def generate(
+            self,
+            prompt: str,
+            instructions: str | None = None,
+            history: tuple[ChatMessage, ...] = ()) -> str:
         """Genera una respuesta con los parámetros de ``GenerationSettings``.
 
         Raises:
@@ -29,7 +34,8 @@ class OpenAIClient:
             response = self._client.responses.create(
                 model=self._settings.model,
                 instructions=instructions,
-                input=prompt,
+                input=[{"role": msg.role, "content": msg.content} for msg in history]
+                    + [{"role": "user", "content": prompt}],
                 temperature=self._settings.temperature,
                 top_p=self._settings.top_p,
                 max_output_tokens=self._settings.max_output_tokens,

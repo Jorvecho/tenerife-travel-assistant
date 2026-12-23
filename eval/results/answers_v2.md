@@ -231,7 +231,7 @@ o Si vais a llegar hasta Punta de Teno, consultad los horarios y los accesos, ya
 
 - ¿Contesta a la pregunta?: sí
 - ¿Es verdad según la guía?: a medias
-- Notas: se inventa algunas cosas
+- Notas: se inventa algunas cosas: dice que las raciones son generosas, y la guía no. También cita mal la Pizzería Rugantino, que es de la Isla Baja
 
 ## 6. ¿Me recomiendas algún sitio con naturaleza donde pueda hacer una ruta?
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Literal
 
 
 @dataclass(frozen=True)
@@ -68,3 +69,16 @@ class Answer:
 
     text: str
     citations: tuple[Citation, ...]
+
+
+@dataclass(frozen=True)
+class ChatMessage:
+    """Mensaje de una conversación.
+
+    Attributes:
+        role: quién habla, el turista ("user") o el asistente ("assistant").
+        content: texto del mensaje.
+    """
+
+    role: Literal["user", "assistant"]
+    content: str

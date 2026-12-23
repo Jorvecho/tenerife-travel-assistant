@@ -1,15 +1,10 @@
-"""Creación del índice a partir de los fragmentos de la guía."""
+"""Recuperación de los fragmentos relevantes para una pregunta."""
 
 from __future__ import annotations
 
-import logging
-from collections.abc import Sequence
-
-from tenerife_assistant.domain.models import Chunk, RetrievedChunk
+from tenerife_assistant.domain.models import RetrievedChunk
 from tenerife_assistant.rag.embeddings import EmbeddingProvider
 from tenerife_assistant.rag.vector_store import VectorStore
-
-logger = logging.getLogger(__name__)
 
 
 class Retriever:

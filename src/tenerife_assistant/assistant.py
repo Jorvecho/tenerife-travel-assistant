@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from tenerife_assistant.conversation.memory import ConversationMemory
 from tenerife_assistant.domain.models import Answer
 from tenerife_assistant.llm.base import LLMClient
 from tenerife_assistant.rag.citations import find_citations
@@ -17,9 +18,10 @@ class TouristAssistant:
         self._llm = llm
         self._k = k
 
-    def answer(self, question: str) -> Answer:
+    def answer(self, question: str, memory: ConversationMemory) -> Answer:
         """Responde a la pregunta del turista con la información de la guía."""
         retrieved_chunks = self._retriever.retrieve(question, self._k)
         prompt = build_prompt(question, retrieved_chunks)
-        text = self._llm.generate(prompt, INSTRUCTIONS)
+        text = self._llm.generate(prompt, INSTRUCTIONS, history=memory.messages)
+        memory.add_turn(question, text)
         return Answer(text=text, citations=find_citations(text, retrieved_chunks))

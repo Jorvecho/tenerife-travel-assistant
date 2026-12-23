@@ -6,6 +6,7 @@ import sys
 from pathlib import Path
 
 from tenerife_assistant.config import load_settings
+from tenerife_assistant.conversation.memory import ConversationMemory
 from tenerife_assistant.evaluation.retrieval import RetrievalQuestion, load_questions
 from tenerife_assistant.factory import create_assistant, create_retriever
 
@@ -32,7 +33,8 @@ def main() -> None:
         f"temperatura: {settings.generation.temperature} · k: {settings.retrieval.k}"
     ]
     for number, question in enumerate(load_questions(_QUESTIONS_PATH), start=1):
-        answer = assistant.answer(question.question)
+        memory = ConversationMemory()
+        answer = assistant.answer(question.question, memory)
         retrieved = retriever.retrieve(question.question, settings.retrieval.k)
         context = "\n\n".join(f"**{r.chunk.id}**\n\n{r.chunk.text}" for r in retrieved)
         sections.append(
