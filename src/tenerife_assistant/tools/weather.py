@@ -15,6 +15,39 @@ DAILY_FIELDS = (
     "weather_code,temperature_2m_max,temperature_2m_min,"
     "precipitation_probability_max,wind_speed_10m_max"
 )
+WEATHER_SCHEMA = {
+    "type": "function",
+    "name": "get_weather",
+    "description": (
+        "Consulta el tiempo para una ciudad o ubicación "
+        "en un día en particular de Tenerife. "
+        "Úsala cuando el usuario pregunte por meteorología."
+    ),
+    "strict": True,
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "place": {
+                "type": "string",
+                "description": (
+                    "Pueblo o ciudad de Tenerife, "
+                    "por ejemplo Los Cristianos o La Orotava. "
+                    "Si preguntan por una zona o por el Teide, "
+                    "usa un pueblo de esa zona."
+                ),
+            },
+            "date": {
+                "type": "string",
+                "description": (
+                    "La fecha para la que obtener "
+                    "la predicción del tiempo (AAAA-MM-DD)."
+                ),
+            },
+        },
+        "required": ["place", "date"],
+        "additionalProperties": False,
+    },
+}
 
 
 class WeatherError(RuntimeError):
