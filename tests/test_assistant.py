@@ -12,6 +12,7 @@ from tenerife_assistant.domain.models import (
     RetrievedChunk,
 )
 from tenerife_assistant.rag.prompts import INSTRUCTIONS
+from tenerife_assistant.tools.executor import ToolExecutor
 
 MASCA = Chunk("masca-1", "Tiene un barranco.", "ZONA SUR", "Masca", (22,))
 
@@ -56,11 +57,13 @@ class FakeLLM:
         self.prompt = None
         self.instructions = None
         self.history = None
+        self.tools = None
 
-    def generate(self, prompt, instructions=None, history=()):
+    def generate(self, prompt, instructions=None, history=(), tools=None):
         self.prompt = prompt
         self.instructions = instructions
         self.history = history
+        self.tools = tools
         return "[Masca, pág. 22]\nVe al barranco."
 
 
@@ -80,8 +83,15 @@ def llm():
 
 
 @pytest.fixture
-def assistant(rewriter, retriever, llm):
-    return TouristAssistant(rewriter=rewriter, retriever=retriever, llm=llm, k=4)
+def tools():
+    return ToolExecutor([])
+
+
+@pytest.fixture
+def assistant(rewriter, retriever, llm, tools):
+    return TouristAssistant(
+        rewriter=rewriter, retriever=retriever, llm=llm, k=4, tools=tools
+    )
 
 
 def test_answer_returns_the_model_response_with_its_citations(assistant):
@@ -108,7 +118,13 @@ def test_answer_sends_chunks_question_and_instructions(assistant, llm):
 
     assert "Tiene un barranco." in llm.prompt
     assert "¿Qué ver?" in llm.prompt
-    assert llm.instructions == INSTRUCTIONS
+    assert llm.instructions.startswith(INSTRUCTIONS)
+
+
+def test_answer_lets_the_model_use_the_tools(assistant, llm, tools):
+    assistant.answer("¿Lloverá mañana?", make_memory())
+
+    assert llm.tools is tools
 
 
 def test_answer_sends_the_previous_messages(assistant, llm):

@@ -11,6 +11,8 @@ from tenerife_assistant.rag.embeddings import OpenAIEmbeddings
 from tenerife_assistant.rag.query_rewriter import QueryRewriter
 from tenerife_assistant.rag.retriever import Retriever
 from tenerife_assistant.rag.vector_store import ChromaVectorStore
+from tenerife_assistant.tools.executor import ToolExecutor, ToolSpec
+from tenerife_assistant.tools.weather import WEATHER_SCHEMA, get_weather
 
 
 def create_retriever(settings: Settings) -> Retriever:
@@ -29,6 +31,7 @@ def create_assistant(settings: Settings) -> TouristAssistant:
         llm=llm,
         k=settings.retrieval.k,
         rewriter=QueryRewriter(llm),
+        tools=ToolExecutor([ToolSpec(WEATHER_SCHEMA, get_weather)]),
     )
 
 
