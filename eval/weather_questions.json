@@ -1,0 +1,37 @@
+[
+  {
+    "question": "¿Lloverá hoy en La Orotava?",
+    "uses_tool": true,
+    "expected": "Da la predicción de hoy en La Orotava."
+  },
+  {
+    "question": "¿Qué tiempo va a hacer este fin de semana en Isla Baja?",
+    "uses_tool": true,
+    "expected": "Es una zona: usa un pueblo de allí, como Garachico o Buenavista. Consulta el sábado y el domingo."
+  },
+  {
+    "question": "La semana que viene, ¿qué tiempo hará en el norte?",
+    "uses_tool": true,
+    "expected": "Usa un pueblo del norte y consulta los días de la semana que viene."
+  },
+  {
+    "question": "¿Cómo se va a estar en Los Gigantes dentro de 2 meses?",
+    "uses_tool": true,
+    "expected": "La fecha está demasiado lejos: la herramienta falla y el asistente lo explica sin inventar."
+  },
+  {
+    "question": "Mañana voy a La Orotava, ¿qué visito y qué tiempo hará?",
+    "uses_tool": true,
+    "expected": "Junta lo que dice la guía con la predicción de mañana."
+  },
+  {
+    "question": "¿Qué ver en Masca?",
+    "uses_tool": false,
+    "expected": "Responde con la guía, sin consultar el tiempo."
+  },
+  {
+    "question": "¿Dónde puedo comer sushi en Santa Cruz?",
+    "uses_tool": false,
+    "expected": "Responde con la guía, sin consultar el tiempo."
+  }
+]

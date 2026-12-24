@@ -2,10 +2,12 @@
 
 from tenerife_assistant.config import load_settings
 from tenerife_assistant.factory import create_assistant, create_memory
+from tenerife_assistant.logging_config import setup_logging
 
 
 def main() -> None:
     """Chat con el asistente desde la terminal."""
+    setup_logging()
     settings = load_settings()
     memory = create_memory(settings)
     assistant = create_assistant(settings)
