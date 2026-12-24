@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Protocol
 
 from tenerife_assistant.domain.models import ChatMessage
+from tenerife_assistant.tools.executor import ToolExecutor
 
 
 class LLMError(RuntimeError):
@@ -19,6 +20,7 @@ class LLMClient(Protocol):
         prompt: str,
         instructions: str | None = None,
         history: tuple[ChatMessage, ...] = (),
+        tools: ToolExecutor | None = None,
     ) -> str:
         """Genera una respuesta de texto.
 
@@ -26,6 +28,7 @@ class LLMClient(Protocol):
             prompt: entrada del usuario.
             instructions: instrucciones de sistema opcionales.
             history: mensajes previos de la conversación.
+            tools: herramientas disponibles para el modelo.
 
         Raises:
             LLMError: si la llamada al proveedor falla.

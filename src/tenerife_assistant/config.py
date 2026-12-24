@@ -23,6 +23,7 @@ class GenerationSettings:
     temperature: float = 0.2
     top_p: float = 1.0
     max_output_tokens: int = 500
+    max_tool_rounds: int = 5
 
 
 @dataclass(frozen=True)

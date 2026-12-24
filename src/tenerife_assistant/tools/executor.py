@@ -30,6 +30,11 @@ class ToolExecutor:
     def __init__(self, tools: Sequence[ToolSpec]) -> None:
         self._tools = {tool.name: tool for tool in tools}
 
+    @property
+    def schemas(self) -> list[dict[str, Any]]:
+        """Devuelve los esquemas de todas las herramientas."""
+        return [tool.schema for tool in self._tools.values()]
+
     def execute(self, name: str, arguments: str) -> str:
         """Ejecuta una herramienta y devuelve el resultado en JSON.
 
